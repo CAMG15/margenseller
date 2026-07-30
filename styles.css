@@ -1,0 +1,325 @@
+/* MargenSeller — estilos inyectados en páginas de MercadoLibre */
+
+:root {
+  --ms-yellow: #FFE600;
+  --ms-yellow-dark: #E6CF00;
+  --ms-blue: #2D3277;
+  --ms-blue-dark: #1a1d47;
+  --ms-text: #333333;
+  --ms-text-light: #666666;
+  --ms-bg: #FFFFFF;
+  --ms-border: #E5E5E5;
+  --ms-green: #00A650;
+  --ms-red: #E63C3C;
+  --ms-radius: 8px;
+  --ms-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+#ms-root * {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+/* ---------- Panel calculadora (página de producto) ---------- */
+
+#ms-panel {
+  position: fixed;
+  top: 96px;
+  right: 20px;
+  width: 300px;
+  background: var(--ms-bg);
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius);
+  box-shadow: var(--ms-shadow);
+  z-index: 999999;
+  overflow: hidden;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  font-size: 13px;
+  color: var(--ms-text);
+}
+
+#ms-panel.ms-collapsed .ms-panel-body {
+  display: none;
+}
+
+.ms-panel-header {
+  background: var(--ms-blue);
+  color: #fff;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ms-panel-header .ms-title {
+  font-weight: 600;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ms-panel-header .ms-title .ms-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ms-yellow);
+  display: inline-block;
+}
+
+.ms-toggle-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 2px 4px;
+}
+
+.ms-panel-body {
+  padding: 12px;
+}
+
+.ms-field {
+  margin-bottom: 10px;
+}
+
+.ms-field label {
+  display: block;
+  font-size: 11px;
+  color: var(--ms-text-light);
+  margin-bottom: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.ms-field input,
+.ms-field select {
+  width: 100%;
+  padding: 7px 8px;
+  border: 1px solid var(--ms-border);
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--ms-text);
+  background: #fafafa;
+  transition: border-color 0.15s ease;
+}
+
+.ms-field input:focus,
+.ms-field select:focus {
+  outline: none;
+  border-color: var(--ms-blue);
+  background: #fff;
+}
+
+.ms-result-box {
+  margin-top: 4px;
+  padding: 10px;
+  border-radius: 6px;
+  background: #f5f6fa;
+  border: 1px solid var(--ms-border);
+  text-align: center;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.ms-result-box.ms-positive {
+  background: #eafbf1;
+  border-color: var(--ms-green);
+}
+
+.ms-result-box.ms-negative {
+  background: #fdeeee;
+  border-color: var(--ms-red);
+}
+
+.ms-result-box .ms-margin-pct {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ms-result-box.ms-positive .ms-margin-pct {
+  color: var(--ms-green);
+}
+
+.ms-result-box.ms-negative .ms-margin-pct {
+  color: var(--ms-red);
+}
+
+.ms-result-box .ms-margin-mxn {
+  font-size: 12px;
+  color: var(--ms-text-light);
+  margin-top: 2px;
+}
+
+.ms-breakdown {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--ms-text-light);
+}
+
+.ms-breakdown div {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 0;
+}
+
+.ms-save-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 9px;
+  border: none;
+  border-radius: 6px;
+  background: var(--ms-yellow);
+  color: var(--ms-blue-dark);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.ms-save-btn:hover {
+  background: var(--ms-yellow-dark);
+}
+
+.ms-save-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ms-saved-toast {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--ms-green);
+  text-align: center;
+  height: 14px;
+}
+
+.ms-error-msg {
+  padding: 14px 12px;
+  font-size: 12px;
+  color: var(--ms-text-light);
+  text-align: center;
+}
+
+/* ---------- Barra de competencia (página de búsqueda) ---------- */
+
+#ms-competitor-bar {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  background: var(--ms-bg);
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius);
+  box-shadow: var(--ms-shadow);
+  padding: 10px 16px;
+  margin: 10px 0 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ms-text);
+}
+
+.ms-cb-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ms-cb-stats {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  row-gap: 10px;
+}
+
+#ms-competitor-bar .ms-cb-label {
+  font-weight: 700;
+  color: var(--ms-blue);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ms-cb-caption-inline {
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--ms-text-light);
+}
+
+#ms-competitor-bar .ms-cb-label .ms-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ms-yellow);
+  display: inline-block;
+}
+
+.ms-cb-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0 10px;
+  border-left: 2px solid var(--ms-border);
+}
+
+.ms-cb-stat .ms-cb-value {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ms-text);
+}
+
+.ms-cb-stat.ms-cb-min .ms-cb-value { color: var(--ms-green); }
+.ms-cb-stat.ms-cb-max .ms-cb-value { color: var(--ms-red); }
+
+.ms-cb-stat .ms-cb-caption {
+  font-size: 10px;
+  color: var(--ms-text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.ms-cb-count {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--ms-text-light);
+}
+
+.ms-cb-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #f5f6fa;
+  border: 1px solid var(--ms-border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--ms-text);
+  line-height: 1.4;
+}
+
+.ms-cb-intro-close {
+  flex-shrink: 0;
+  border: none;
+  background: var(--ms-yellow);
+  color: var(--ms-blue-dark);
+  font-weight: 700;
+  font-size: 11px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.ms-cb-intro-close:hover {
+  background: var(--ms-yellow-dark);
+}

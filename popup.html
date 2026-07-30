@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>MargenSeller</title>
+<style>
+  :root {
+    --ms-yellow: #FFE600;
+    --ms-yellow-dark: #E6CF00;
+    --ms-blue: #2D3277;
+    --ms-blue-dark: #1a1d47;
+    --ms-text: #333333;
+    --ms-text-light: #666666;
+    --ms-border: #E5E5E5;
+    --ms-green: #00A650;
+    --ms-red: #E63C3C;
+    --ms-radius: 8px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    width: 360px;
+    max-height: 560px;
+    overflow-y: auto;
+    font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--ms-text);
+    background: #fff;
+  }
+
+  header {
+    background: var(--ms-blue);
+    color: #fff;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  header .ms-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--ms-yellow);
+    display: inline-block;
+  }
+
+  header h1 {
+    font-size: 15px;
+    margin: 0;
+    font-weight: 700;
+  }
+
+  header p {
+    margin: 2px 0 0 0;
+    font-size: 11px;
+    color: #cfd2ea;
+  }
+
+  main {
+    padding: 14px 16px;
+  }
+
+  section {
+    margin-bottom: 18px;
+  }
+
+  section h2 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--ms-text-light);
+    margin: 0 0 8px 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 6px 4px;
+    border-bottom: 1px solid var(--ms-border);
+  }
+
+  th {
+    font-weight: 600;
+    color: var(--ms-text-light);
+    font-size: 11px;
+  }
+
+  td input[type="text"],
+  td input[type="number"] {
+    width: 100%;
+    padding: 4px 6px;
+    border: 1px solid var(--ms-border);
+    border-radius: 5px;
+    font-size: 12px;
+  }
+
+  .ms-icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 2px 6px;
+    color: var(--ms-red);
+  }
+
+  .ms-add-row-btn {
+    margin-top: 8px;
+    background: #f0f0f5;
+    border: 1px dashed var(--ms-border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    color: var(--ms-blue);
+    width: 100%;
+  }
+
+  .ms-field-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .ms-field-row label {
+    font-size: 12px;
+    flex: 1;
+  }
+
+  .ms-field-row input {
+    width: 110px;
+    padding: 5px 7px;
+    border: 1px solid var(--ms-border);
+    border-radius: 5px;
+    font-size: 12px;
+    text-align: right;
+  }
+
+  .ms-btn-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .ms-btn {
+    flex: 1;
+    padding: 9px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  .ms-btn-primary {
+    background: var(--ms-yellow);
+    color: var(--ms-blue-dark);
+  }
+
+  .ms-btn-primary:hover { background: var(--ms-yellow-dark); }
+
+  .ms-btn-secondary {
+    background: #f0f0f5;
+    color: var(--ms-text);
+  }
+
+  .ms-btn-secondary:hover { background: #e4e4ec; }
+
+  .ms-btn-danger {
+    background: #fdeeee;
+    color: var(--ms-red);
+  }
+
+  #ms-status {
+    font-size: 11px;
+    color: var(--ms-green);
+    text-align: center;
+    min-height: 14px;
+    margin-top: 6px;
+  }
+
+  .ms-history-item {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--ms-border);
+    font-size: 12px;
+  }
+
+  .ms-h-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .ms-history-item .ms-h-title {
+    font-weight: 600;
+    color: var(--ms-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .ms-history-item .ms-h-delete {
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .ms-history-item .ms-h-meta {
+    display: flex;
+    justify-content: space-between;
+    color: var(--ms-text-light);
+    font-size: 11px;
+    margin-top: 2px;
+  }
+
+  .ms-history-item .ms-h-margin.ms-positive { color: var(--ms-green); font-weight: 700; }
+  .ms-history-item .ms-h-margin.ms-negative { color: var(--ms-red); font-weight: 700; }
+
+  .ms-empty {
+    font-size: 12px;
+    color: var(--ms-text-light);
+    text-align: center;
+    padding: 12px 0;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <span class="ms-dot"></span>
+    <div>
+      <h1>MargenSeller</h1>
+      <p>Calculadora de margen — compatible con MercadoLibre</p>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Comisiones por categoría</h2>
+      <table id="ms-comisiones-table">
+        <thead>
+          <tr>
+            <th>Categoría</th>
+            <th>% Comisión</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="ms-comisiones-body"></tbody>
+      </table>
+      <button class="ms-add-row-btn" id="ms-add-categoria" type="button">+ Agregar categoría</button>
+    </section>
+
+    <section>
+      <h2>Costos fijos</h2>
+      <div class="ms-field-row">
+        <label for="ms-empaque">Empaque (MXN)</label>
+        <input type="number" id="ms-empaque" min="0" step="0.01">
+      </div>
+      <div class="ms-field-row">
+        <label for="ms-envio-promedio">Envío promedio (MXN, opcional)</label>
+        <input type="number" id="ms-envio-promedio" min="0" step="0.01">
+      </div>
+    </section>
+
+    <section>
+      <div class="ms-btn-row">
+        <button class="ms-btn ms-btn-primary" id="ms-save-config" type="button">Guardar cambios</button>
+        <button class="ms-btn ms-btn-secondary" id="ms-reset-config" type="button">Restaurar valores por defecto</button>
+      </div>
+      <div id="ms-status"></div>
+    </section>
+
+    <section>
+      <h2>Historial reciente (últimos 10)</h2>
+      <div id="ms-historial-list"></div>
+      <div class="ms-btn-row" style="margin-top: 8px;">
+        <button class="ms-btn ms-btn-secondary" id="ms-export-csv" type="button">Exportar CSV</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

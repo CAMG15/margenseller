@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "MargenSeller — Calculadora de Margen",
+  "version": "1.0.0",
+  "description": "Calcula tu margen real (costo, comisión y envío) y compara precios de la competencia. Compatible con MercadoLibre México.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://articulo.mercadolibre.com.mx/*",
+        "https://listado.mercadolibre.com.mx/*",
+        "https://www.mercadolibre.com.mx/*/p/MLM*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

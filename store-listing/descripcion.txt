@@ -1,0 +1,30 @@
+=== Descripción corta (hasta 132 caracteres, aparece en resultados de búsqueda) ===
+Calcula tu margen real (costo, comisión y envío) y compara precios de la competencia. Compatible con MercadoLibre México.
+
+=== Descripción detallada (Chrome Web Store, sin límite estricto) ===
+MargenSeller te ayuda a saber, en segundos, cuánto ganas realmente en cada venta.
+
+¿CUÁNTO ME QUEDA DESPUÉS DE COMISIONES Y ENVÍO?
+Al entrar a una de tus publicaciones, MargenSeller abre un panel donde capturas el costo de tu producto y de envío. El margen neto en pesos y en porcentaje se calcula al instante, mientras escribes — sin botones, sin recargar la página. Guarda cada cálculo en tu historial para llevar registro.
+
+¿A CÓMO ESTÁ VENDIENDO LA COMPETENCIA?
+Cuando buscas un producto, MargenSeller muestra una barra con el precio mínimo, promedio y máximo de lo que ya ves en pantalla, para que compares de un vistazo sin abrir publicación por publicación.
+
+CÓMO FUNCIONA (Y CÓMO NO)
+- No automatiza mensajes ni respuestas a compradores.
+- No navega páginas por su cuenta ni hace scraping en segundo plano: solo organiza lo que tú ya estás viendo activamente en tu navegador.
+- No necesita servidor ni cuenta: toda tu configuración e historial se guardan localmente en tu navegador.
+
+CONFIGURABLE A TU MEDIDA
+Desde el panel de configuración puedes editar el % de comisión por categoría, tus costos fijos de empaque/envío, revisar tu historial reciente y exportarlo a CSV.
+
+MargenSeller es una herramienta independiente creada para vendedores; no está afiliada, patrocinada ni respaldada por MercadoLibre.
+
+=== Categoría sugerida en el Developer Dashboard ===
+Productivity / Shopping
+
+=== Notas para el formulario de "Prácticas de datos" (Data disclosure) ===
+- No se recolecta ningún dato de usuario.
+- No se comparte información con terceros.
+- No hay analytics ni tracking.
+- Todo el almacenamiento es local (chrome.storage.local), no hay backend.
